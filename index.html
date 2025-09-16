@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Guardian - Global Ocean Protection Platform</title>
+    <meta name="description" content="Marine Guardian - AI-powered platform to report and track sea pollution worldwide. Free for all humanity.">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #dbeafe, #bfdbfe);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(to right, #2563eb, #1e40af);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .logo p {
+            color: #bfdbfe;
+            font-size: 0.875rem;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-success {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 2rem 0;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stats-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-item {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid;
+        }
+
+        .stat-item.red { background: #fef2f2; border-left-color: #ef4444; }
+        .stat-item.blue { background: #eff6ff; border-left-color: #3b82f6; }
+        .stat-item.yellow { background: #fffbeb; border-left-color: #f59e0b; }
+        .stat-item.green { background: #f0fdf4; border-left-color: #10b981; }
+
+        .stat-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .filter-btn:not(.active) {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .filter-btn:not(.active):hover {
+            background: #d1d5db;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Map */
+        .map-container {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .map-header {
+            background: #2563eb;
+            color: white;
+            padding: 1rem;
+        }
+
+        .map-header h2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .map {
+            height: 24rem;
+            background: linear-gradient(to bottom, #bfdbfe, #60a5fa);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .continents {
+            position: absolute;
+            inset: 0;
+            opacity: 0.2;
+        }
+
+        .pollution-marker {
+            position: absolute;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .pollution-marker:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .pollution-marker.high { background: #ef4444; }
+        .pollution-marker.medium { background: #f59e0b; }
+        .pollution-marker.low { background: #10b981; }
+
+        .map-legend {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .legend-dot {
+            width: 0.75rem;
+            height: 0.75rem;
+            border-radius: 50%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: #f9fafb;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .detail-item h4 {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-item p {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .severity-indicator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .severity-dot {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+        }
+
+        .report-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .report-item:hover {
+            background: #f9fafb;
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .report-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .empty-state svg {
+            width: 3rem;
+            height: 3rem;
+            color: #9ca3af;
+            margin: 0 auto 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #374151;
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 { font-size: 1.5rem; }
+            .header-buttons { width: 100%; justify-content: center; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .filter-content { flex-direction: column; align-items: flex-start; }
+            .main-content { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i data-lucide="waves" style="width: 2rem; height: 2rem;"></i>
+                    </div>
+                    <div>
+                        <h1>Marine Guardian</h1>
+                        <p>Global Ocean Protection Platform</p>
+                    </div>
+                </div>
+                <div class="header-buttons">
+                    <button class="btn btn-primary" onclick="reportPollution()">
+                        <i data-lucide="camera" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Report Pollution
+                    </button>
+                    <button class="btn btn-success" onclick="joinCleanup()">
+                        <i data-lucide="users" style="width: 1.25rem; height: 1.25rem;"></i>
+                        Join Cleanup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Global Statistics -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-card" id="statsCard">
+                <div class="stats-header">
+                    <h2 class="stats-title">
+                        <i data-lucide="globe" style="width: 1.5rem; height: 1.5rem; color: #2563eb;"></i>
+                        Global Ocean Health Status
+                    </h2>
+                    <button onclick="toggleStats()" style="background: none; border: none; color: #6b7280; font-size: 1.5rem; cursor: pointer;">×</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item red">
+                        <div class="stat-content">
+                            <div>
+                                <p style="color: #b91c1c; font-weight: 600;">Total Reports</p>
+                                <p class="stat-value" style="color: #991b1b;" id="totalReports">111</p>
+                            </div>
+                            <i data-lucide="alert-triangle" style="width: 2rem; height: 2rem; color: #ef4444;"></i>
+                        </div>
+                    </div>
+                    <div class="stat-item blue">
+                        <div class="stat-content">
+                            <div>
+                                <p style="color: #1d4ed8; font-weight: 600;">Photos Analyzed</p>
+                                <p class="stat-value" style="color: #1e40af;" id="totalPhotos">208</p>
+                            </div>
+                            <i data-lucide="camera" style="width: 2rem; height: 2rem; color: #3b82f6;"></i>
+                        </div>
+                    </div>
+                    <div class="stat-item yellow">
+                        <div class="stat-content">
+                            <div>
+                                <p style="color: #d97706; font-weight: 600;">Affected Areas</p>
+                                <p class="stat-value" style="color: #f59e0b;" id="affectedAreas">6</p>
+                            </div>
+                            <i data-lucide="map-pin" style="width: 2rem; height: 2rem; color: #f59e0b;"></i>
+                        </div>
+                    </div>
+                    <div class="stat-item green">
+                        <div class="stat-content">
+                            <div>
+                                <p style="color: #059669; font-weight: 600;">Active Volunteers</p>
+                                <p class="stat-value" style="color: #10b981;" id="activeVolunteers">1247</p>
+                            </div>
+                            <i data-lucide="users" style="width: 2rem; height: 2rem; color: #10b981;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section>
+        <div class="container">
+            <div class="filters">
+                <div class="filter-content">
+                    <i data-lucide="filter" style="width: 1.25rem; height: 1.25rem; color: #6b7280;"></i>
+                    <span style="font-weight: 600; color: #374151;">Filter by:</span>
+                    <div class="filter-buttons" id="filterButtons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="high">High</button>
+                        <button class="filter-btn" data-filter="medium">Medium</button>
+                        <button class="filter-btn" data-filter="low">Low</button>
+                        <button class="filter-btn" data-filter="plastic">Plastic</button>
+                        <button class="filter-btn" data-filter="oil">Oil</button>
+                        <button class="filter-btn" data-filter="debris">Debris</button>
+                        <button class="filter-btn" data-filter="chemical">Chemical</button>
+                        <button class="filter-btn" data-filter="sewage">Sewage</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="main-content">
+                <!-- Map -->
+                <div class="map-container">
+                    <div class="map-header">
+                        <h2>
+                            <i data-lucide="globe" style="width: 1.5rem; height: 1.5rem;"></i>
+                            Global Pollution Map
+                        </h2>
+                    </div>
+                    <div class="map">
+                        <!-- Simulated continents -->
+                        <svg class="continents" viewBox="0 0 800 400">
+                            <path d="M100 100 Q200 80 300 120 L350 140 L320 200 L250 220 L150 180 Z" fill="#4a5568" />
+                            <path d="M400 80 Q500 60 600 100 L650 120 L620 180 L550 200 L450 160 Z" fill="#4a5568" />
+                            <path d="M150 250 Q250 230 350 270 L400 290 L370 350 L300 370 L200 330 Z" fill="#4a5568" />
+                            <path d="M500 220 Q600 200 700 240 L750 260 L720 320 L650 340 L550 300 Z" fill="#4a5568" />
+                        </svg>
+                        
+                        <!-- Pollution markers will be inserted here by JavaScript -->
+                        <div id="pollutionMarkers"></div>
+                        
+                        <!-- Legend -->
+                        <div class="map-legend">
+                            <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Pollution Severity</h4>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #ef4444;"></div>
+                                <span>High</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #f59e0b;"></div>
+                                <span>Medium</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-dot" style="background: #10b981;"></div>
+                                <span>Low</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Selected Region Details -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Pollution Report Details</h3>
+                        </div>
+                        <div class="card-content" id="detailsContent">
+                            <div class="empty-state">
+                                <i data-lucide="map-pin" style="width: 3rem; height: 3rem; color: #9ca3af; display: block; margin: 0 auto 1rem;"></i>
+                                <h3 style="font-size: 1.125rem; font-weight: 600; color: #374151; margin-bottom: 0.5rem;">Select a Pollution Hotspot</h3>
+                                <p style="color: #6b7280;">Click on any marker on the map to view detailed pollution reports and cleanup opportunities.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Reports -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Reports</h3>
+                        </div>
+                        <div id="recentReports" style="max-height: 20rem; overflow-y: auto;">
+                            <!-- Recent reports will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <i data-lucide="waves" style="width: 1.5rem; height: 1.5rem;"></i>
+                <span style="font-size: 1.25rem; font-weight: bold;">Marine Guardian</span>
+            </div>
+            <p style="color: #d1d5db; margin-bottom: 1rem;">
+                Protecting our oceans through community action and technology
+            </p>
+            <p style="font-size: 0.875rem; color: #9ca3af;">
+                Free for all humanity • Powered by AI and satellite imagery
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Sample pollution data
+        const pollutionData = [
+            {
+                id: 1,
+                location: { lat: 33.7701, lng: -118.1937 },
+                country: "USA",
+                city: "Long Beach, California",
+                beach: "Belmont Shore Beach",
+                severity: "high",
+                type: "plastic",
+                reports: 23,
+                photos: 45,
+                lastReported: "2025-09-14",
+                description: "Heavy plastic debris including bottles and bags"
+            },
+            {
+                id: 2,
+                location: { lat: 25.2048, lng: 55.2708 },
+                country: "UAE",
+                city: "Dubai",
+                beach: "Jumeirah Beach",
+                severity: "medium",
+                type: "oil",
+                reports: 12,
+                photos: 28,
+                lastReported: "2025-09-13",
+                description: "Oil slick detected near shore"
+            },
+            {
+                id: 3,
+                location: { lat: -33.8688, lng: 151.2093 },
+                country: "Australia",
+                city: "Sydney",
+                beach: "Bondi Beach",
+                severity: "low",
+                type: "debris",
+                reports: 8,
+                photos: 15,
+                lastReported: "2025-09-12",
+                description: "General marine debris and microplastics"
+            },
+            {
+                id: 4,
+                location: { lat: 13.0827, lng: 80.2707 },
+                country: "India",
+                city: "Chennai",
+                beach: "Marina Beach",
+                severity: "high",
+                type: "plastic",
+                reports: 34,
+                photos: 67,
+                lastReported: "2025-09-14",
+                description: "Massive plastic accumulation after monsoon"
+            },
+            {
+                id: 5,
+                location: { lat: 35.6762, lng: 139.6503 },
+                country: "Japan",
+                city: "Tokyo",
+                beach: "Odaiba Beach",
+                severity: "medium",
+                type: "chemical",
+                reports: 15,
+                photos: 22,
+                lastReported: "2025-09-13",
+                description: "Chemical contamination detected"
+            },
+            {
+                id: 6,
+                location: { lat: 51.5074, lng: -0.1278 },
+                country: "UK",
+                city: "London",
+                beach: "Thames Estuary",
+                severity: "medium",
+                type: "sewage",
+                reports: 19,
+                photos: 31,
+                lastReported: "2025-09-13",
+                description: "Sewage overflow detected"
+            }
+        ];
+
+        let currentFilter = 'all';
+        let selectedRegion = null;
+
+        // Initialize the application
+        function init() {
+            renderPollutionMarkers();
+            renderRecentReports();
+            updateGlobalStats();
+            setupEventListeners();
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const filter = e.target.dataset.filter;
+                    setFilter(filter);
+                });
+            });
+        }
+
+        // Filter functions
+        function setFilter(filter) {
+            currentFilter = filter;
+            
+            // Update button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            
+            // Re-render with filter
+            renderPollutionMarkers();
+            renderRecentReports();
+        }
+
+        function getFilteredData() {
+            if (currentFilter === 'all') return pollutionData;
+            return pollutionData.filter(item => 
+                item.severity === currentFilter || item.type === currentFilter
+            );
+        }
+
+        // Render pollution markers on map
+        function renderPollutionMarkers() {
+            const container = document.getElementById('pollutionMarkers');
+            const filteredData = getFilteredData();
+            
+            container.innerHTML = '';
+            
+            filteredData.forEach(item => {
+                const marker = document.createElement('div');
+                marker.className = `pollution-marker ${item.severity}`;
+                marker.style.left = `${(item.location.lng + 180) / 360 * 100}%`;
+                marker.style.top = `${(90 - item.location.lat) / 180 * 100}%`;
+                marker.innerHTML = getTypeIcon(item.type);
+                marker.title = `${item.city}, ${item.country} - ${item.severity} pollution`;
+                
+                marker.addEventListener('click', () => selectRegion(item));
+                container.appendChild(marker);
+            });
+        }
+
+        // Get pollution type icon
+        function getTypeIcon(type) {
+            const icons = {
+                plastic: '🗄️',
+                oil: '🛢️',
+                debris: '🗑️',
+                chemical: '⚗️',
+                sewage: '🚰'
+            };
+            return icons[type] || '🌊';
+        }
+
+        // Select a region and show details
+        function selectRegion(region) {
+            selectedRegion = region;
+            renderRegionDetails();
+        }
+
+        // Render selected region details
+        function renderRegionDetails() {
+            const container = document.getElementById('detailsContent');
+            
+            if (!selectedRegion) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i data-lucide="map-pin" style="width: 3rem; height: 3rem; color: #9ca3af; display: block; margin: 0 auto 1rem;"></i>
+                        <h3 style="font-size: 1.125rem; font-weight: 600; color: #374151; margin-bottom: 0.5rem;">Select a Pollution Hotspot</h3>
+                        <p style="color: #6b7280;">Click on any marker on the map to view detailed pollution reports and cleanup opportunities.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+            
+            container.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <h4 style="font-weight: 600; color: #374151;">${selectedRegion.beach}</h4>
+                    <p style="color: #6b7280;">${selectedRegion.city}, ${selectedRegion.country}</p>
+                </div>
+                
+                <div class="severity-indicator">
+                    <div class="severity-dot" style="background: ${getSeverityColor(selectedRegion.severity)};"></div>
+                    <span style="text-transform: capitalize; font-weight: 500;">${selectedRegion.severity} Severity</span>
+                </div>
+                
+                <div style="margin: 1rem 0;">
+                    <p style="font-size: 0.875rem; color: #6b7280; margin-bottom: 0.5rem;">Pollution Type:</p>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-size: 1.125rem;">${getTypeIcon(selectedRegion.type)}</span>
+                        <span style="text-transform: capitalize; font-weight: 500;">${selectedRegion.type}</span>
+                    </div>
+                </div>
+                
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <h4>Reports</h4>
+                        <p style="color: #2563eb;">${selectedRegion.reports}</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Photos</h4>
+                        <p style="color: #059669;">${selectedRegion.photos}</p>
+                    </div>
+                </div>
+                
+                <div style="margin: 1rem 0;">
+                    <p style="font-size: 0.875rem; color: #6b7280;">Description:</p>
+                    <p style="font-size: 0.875rem; margin-top: 0.25rem;">${selectedRegion.description}</p>
+                </div>
+                
+                <div style="margin: 1rem 0;">
+                    <p style="font-size: 0.
